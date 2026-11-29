@@ -208,6 +208,7 @@ pydags: https://github.com/DavidTorpey/pydags
 fluke: https://github.com/manoss96/fluke
 sqlmesh: https://github.com/TobikoData/sqlmesh
 pydoit: https://github.com/pydoit/doit
+rivers: https://github.com/ion-elgreco/rivers
 
 # Scheduling tasks
 Schedium: https://github.com/MarcBresson/schedium
