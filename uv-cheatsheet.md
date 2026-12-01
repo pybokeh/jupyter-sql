@@ -109,6 +109,31 @@ uv python install 3.12
 uv python pin 3.12               # writes .python-version
 ```
 
+### 7. Updating Python package(s)
+
+In a uv project (with pyproject.toml and uv.lock):
+
+```bash
+# Upgrade one package to the latest version allowed by your constraints
+uv lock --upgrade-package requests
+uv sync
+
+# Or do both in one step
+uv sync --upgrade-package requests
+
+# Upgrade everything in the lockfile
+uv lock --upgrade
+uv sync
+```
+
+If you want to raise the version constraint itself (for example, to move past a <2.0 cap), re-add the package:
+
+```bash
+uv add --upgrade requests
+# or pin a minimum
+uv add "requests>=2.32"
+```
+
 ### What to commit
 
 Commit these:
