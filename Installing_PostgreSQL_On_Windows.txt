@@ -15,7 +15,7 @@ REM Only run the initdb command once, then comment the line - place REM in front
 @SET PGUSER=postgres
 @SET PGPORT=5432
 @SET PGLOCALEDIR=%~dp0share\locale
-initdb -U postgres -W -E UTF8 -D "%PGDATA%" --auth=trust
+initdb -U postgres -W -E UTF8 -D "%PGDATA%" -c timezone=UTC -c log_timezone=UTC --auth=trust
 REM "%~dp0bin\pg_ctl" -D "%PGDATA%" -o "-p %PGPORT%" -l logfile start
 pause
 
@@ -31,7 +31,7 @@ You will be prompted to enter your password twice.
 @SET PGUSER=postgres
 @SET PGPORT=5432
 @SET PGLOCALEDIR=%~dp0\share\locale
-REM "%~dp0\bin\initdb" -U postgres -W -E UTF8 --auth=trust
+REM "%~dp0\bin\initdb" -U postgres -W -E UTF8 -c timezone=UTC -c log_timezone=UTC --auth=trust
 "%~dp0\bin\pg_ctl" -D "%~dp0/data" -l logfile start
 pause
 
@@ -49,7 +49,7 @@ otherwise, is beyond the scope of this batch file.
 @SET PGUSER=postgres
 @SET PGPORT=5432
 @SET PGLOCALEDIR=%~dp0\share\locale
-REM "%~dp0\bin\initdb" -U postgres -W -E UTF8 --auth=trust
+REM "%~dp0\bin\initdb" -U postgres -W -E UTF8 -c timezone=UTC -c log_timezone=UTC --auth=trust
 "%~dp0\bin\pg_ctl" -D "%~dp0/data" -l logfile stop
 pause
 
